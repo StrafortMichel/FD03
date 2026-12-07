@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check a fair taxi fare estimate in Yaounde using community-reported prices.">
+  <meta name="theme-color" content="#12372a">
+  <title>TaxiP Yaoundé — Know a fair fare</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="TaxiP home"><span class="brand-mark">T</span><span>Taxi<span class="brand-accent">P</span></span></a>
+    <nav aria-label="Main navigation"><a href="#estimate">Get a fare</a><a href="#report">Report a fare</a><a href="#about">About</a></nav>
+    <span class="city-pill">● Yaoundé, Cameroon</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">MOVE AROUND YAOUNDÉ WITH CONFIDENCE</p>
+        <h1>Know your fare.<br><span>Ride with confidence.</span></h1>
+        <p class="hero-text">Check what people actually pay for a taxi trip before you negotiate. Simple, transparent and made for Yaoundé.</p>
+        <a class="button button-light" href="#estimate">Check a taxi fare <span aria-hidden="true">→</span></a>
+        <div class="hero-note"><span class="dot"></span> Community-powered fare recommendations</div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="route-line"><span class="route-point start"></span><span class="route-point end"></span></div>
+        <div class="map-label label-one">POSTE CENTRALE</div><div class="map-label label-two">BIYEM-ASSI</div>
+        <div class="fare-float"><span>YOUR FAIR FARE</span><strong>1,500 <small>FCFA</small></strong><em>Example recommendation</em></div>
+        <div class="taxi-icon">🚕</div>
+      </div>
+    </section>
+
+    <section class="content-grid" id="estimate">
+      <div class="panel estimate-panel">
+        <div class="section-heading"><div><p class="eyebrow dark">FARE FINDER</p><h2>Where are you going?</h2></div><span class="step-badge">01 / 02</span></div>
+        <form id="estimate-form">
+          <div class="field"><label for="origin">Leaving from</label><select id="origin" name="origin" required><option value="">Loading places…</option></select></div>
+          <div class="swap-row"><span class="swap-line"></span><span class="swap-symbol">↕</span><span class="swap-line"></span></div>
+          <div class="field"><label for="destination">Going to</label><select id="destination" name="destination" required><option value="">Loading places…</option></select></div>
+          <div class="form-row">
+            <div class="field"><label for="ride-type">Ride type</label><select id="ride-type"><option value="place">Shared seat (Place)</option><option value="course">Private ride (Course)</option></select></div>
+            <div class="field"><label for="period">When?</label><select id="period"><option value="day">Day</option><option value="night">Night</option></select></div>
+          </div>
+          <button class="button button-primary full-width" type="submit" id="estimate-button">Get recommended price <span>→</span></button>
+          <p class="form-hint">Recommendations use reports from the last 90 days.</p>
+        </form>
+        <div id="estimate-error" class="alert error" role="alert" hidden></div>
+      </div>
+
+      <aside class="result-panel" id="result-panel" aria-live="polite">
+        <div class="result-placeholder" id="result-placeholder"><div class="placeholder-icon">₣</div><h3>Your fare appears here</h3><p>Choose your route and trip details to see a recommended price.</p><div class="mini-route"><span></span><i></i><span></span></div></div>
+        <div id="result-content" hidden>
+          <p class="eyebrow">RECOMMENDED FARE</p><div class="price-line"><strong id="result-price">—</strong><span>FCFA</span></div>
+          <div id="result-source" class="source-badge"></div>
+          <div class="result-route"><div><span class="route-dot"></span><span id="result-origin"></span></div><div><span class="route-dot destination-dot"></span><span id="result-destination"></span></div></div>
+          <div class="result-stats"><div><span>Distance</span><strong id="result-distance">—</strong></div><div><span>Usual range</span><strong id="result-range">—</strong></div><div><span>Reports used (90 days)</span><strong id="result-count">—</strong></div></div>
+          <p id="result-message" class="result-message"></p>
+          <p class="disclaimer">This is a recommendation, not a guaranteed or official taxi price. Agree on the fare with the driver before departure.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="report-section" id="report">
+      <div class="report-copy"><p class="eyebrow dark">HELP THE COMMUNITY</p><h2>What did you pay?</h2><p>Share the fare you actually paid. Your contribution helps other passengers get better recommendations.</p><div class="trust-line">✓ Reports are used to calculate community medians.</div></div>
+      <form id="report-form" class="report-form">
+        <div class="form-row"><div class="field"><label for="report-origin">From</label><select id="report-origin" required><option value="">Select origin</option></select></div><div class="field"><label for="report-destination">To</label><select id="report-destination" required><option value="">Select destination</option></select></div></div>
+        <div class="form-row"><div class="field"><label for="report-type">Ride type</label><select id="report-type"><option value="place">Shared seat (Place)</option><option value="course">Private ride (Course)</option></select></div><div class="field"><label for="report-period">Period</label><select id="report-period"><option value="day">Day</option><option value="night">Night</option></select></div></div>
+        <div class="field"><label for="report-price">Price paid (FCFA)</label><input id="report-price" type="number" min="100" max="10000" step="50" placeholder="e.g. 500" required></div>
+        <button class="button button-dark full-width" type="submit" id="report-button">Submit my report <span>→</span></button>
+        <div id="report-feedback" class="alert" role="status" hidden></div>
+      </form>
+    </section>
+
+    <section class="how-section" id="about"><p class="eyebrow dark">HOW TAXIP WORKS</p><h2>A fairer way to plan your ride.</h2><div class="how-cards"><article><span>01</span><h3>Choose your route</h3><p>Select your starting point, destination, ride type and time of day.</p></article><article><span>02</span><h3>See the recommendation</h3><p>We use the median of matching reports, or a clearly labelled estimate when data is limited.</p></article><article><span>03</span><h3>Share what you paid</h3><p>Report your fare to help make future recommendations more useful.</p></article></div></section>
+  </main>
+  <footer><a class="brand footer-brand" href="/">Taxi<span class="brand-accent">P</span></a><span>Made for Yaoundé · Community fare information</span><span>© <span id="year"></span> TaxiP</span></footer>
+</body>
+</html>
